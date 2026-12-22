@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Data Viewer</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #ccc;
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+        }
+
+        textarea {
+            width: 100%;
+            height: 180px;
+            padding: 10px;
+            box-sizing: border-box;
+            font-size: 15px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        button {
+            margin-top: 12px;
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        pre {
+            background: #eef2ff;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>JSON Data Viewer</h1>
+
+    <p>Enter JSON data below:</p>
+
+    <textarea id="jsonInput">{
+  "name": "Rishabh",
+  "course": "CSE AIML",
+  "college": "Rungta",
+  "year": 1
+}</textarea>
+
+    <button onclick="displayJSON()">View JSON Data</button>
+
+    <p id="message"></p>
+    <pre id="output"></pre>
+</div>
+
+<script>
+    function displayJSON() {
+        const input = document.getElementById("jsonInput").value;
+        const message = document.getElementById("message");
+        const output = document.getElementById("output");
+
+        try {
+            const data = JSON.parse(input);
+
+            output.textContent = JSON.stringify(data, null, 4);
+            message.textContent = "Valid JSON data!";
+            message.style.color = "green";
+
+        } catch (error) {
+            output.textContent = "";
+            message.textContent = "Invalid JSON! Please check your input.";
+            message.style.color = "red";
+        }
+    }
+</script>
+
+</body>
+</html>
